@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "evidence-bounded-answer-v0",
+  "stateId": "fixture-source-gap",
+  "question": {
+    "raw": "Use the customer interview to explain whether Enterprise SSO reduced churn.",
+    "intent": "source_gap",
+    "constraints": [
+      {
+        "kind": "source_type",
+        "value": "customer interview",
+        "method": "deterministic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "recallBounded": false,
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ]
+  },
+  "answerMode": "abstain_source_gap",
+  "claims": [],
+  "citations": [],
+  "unsupportedClaims": [
+    {
+      "claimId": "unsupported-1",
+      "text": "The question asks for a source type that is not part of the loaded corpus.",
+      "reason": "source_gap",
+      "scope": "requested_private_source"
+    }
+  ],
+  "abstentionReason": {
+    "code": "source_gap",
+    "scope": "requested_private_source",
+    "text": "The question asks for a source type that is not part of the loaded corpus."
+  },
+  "trace": {
+    "exactLookup": "not_applicable",
+    "filtersApplied": [
+      "source:missing_requested_source"
+    ],
+    "searchPath": "guarded",
+    "resultCount": 1,
+    "selectedCount": 0,
+    "recallBoundedMirror": false,
+    "notes": [
+      "Related product material exists, but the requested customer interview source is not loaded."
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "evidence-state-v0",
+  "id": "fixture-source-backed",
+  "label": "Source-backed answer",
+  "query": {
+    "raw": "What does DOC-014 say about Enterprise SSO?",
+    "normalized": "DOC-014 Enterprise SSO",
+    "intent": "exact",
+    "constraints": [
+      {
+        "kind": "document_id",
+        "value": "DOC-014",
+        "method": "deterministic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "includedSources": [
+      "policy notes",
+      "support tickets",
+      "product briefs"
+    ],
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ],
+    "note": "Synthetic fixture corpus. No client data, private records or live system traces."
+  },
+  "recall": {
+    "bounded": true,
+    "basis": "exact_id"
+  },
+  "selectedEvidence": [
+    {
+      "id": "src-brief-014",
+      "title": "Product brief: Enterprise SSO beta",
+      "sourceType": "product_brief",
+      "sourceRef": "DOC-014",
+      "date": "2026-03-04",
+      "excerpt": "The Enterprise SSO beta supports SAML sign-in for pilot accounts, but general availability has not been approved.",
+      "page": 1,
+      "chunkId": "brief-014-p1-c2",
+      "url": "https://example.invalid/briefs/DOC-014",
+      "evidenceUse": [
+        "feature_status",
+        "launch_boundary"
+      ]
+    }
+  ],
+  "additionalResults": [
+    {
+      "id": "src-policy-001",
+      "title": "Support policy: refund window",
+      "reasonShown": "related"
+    }
+  ],
+  "missingEvidence": [],
+  "trace": {
+    "exactLookup": "hit",
+    "filtersApplied": [
+      "document_id:DOC-014"
+    ],
+    "searchPath": "fixture",
+    "resultCount": 2,
+    "selectedCount": 1,
+    "recallBoundedMirror": true,
+    "notes": [
+      "Exact document lookup selected DOC-014 before related sources."
+    ]
+  }
+}

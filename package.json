@@ -1,0 +1,23 @@
+{
+  "name": "evidence-bounded-answer-lab",
+  "version": "0.1.0",
+  "description": "A TypeScript reference lab for evidence-bounded answers that cite, abstain or downgrade instead of hallucinating.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "demo": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm test && npm run demo"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.7",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

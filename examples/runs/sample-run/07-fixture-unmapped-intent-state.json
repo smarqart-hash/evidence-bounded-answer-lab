@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "evidence-state-v0",
+  "id": "fixture-unmapped-intent",
+  "label": "Intent has no answer template",
+  "query": {
+    "raw": "Create a renewal forecast from these sources.",
+    "normalized": "renewal forecast",
+    "intent": "unmapped",
+    "constraints": [
+      {
+        "kind": "topic",
+        "value": "renewal forecast",
+        "method": "heuristic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "includedSources": [
+      "policy notes",
+      "support tickets",
+      "product briefs"
+    ],
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ],
+    "note": "Synthetic fixture corpus. No client data, private records or live system traces."
+  },
+  "recall": {
+    "bounded": false,
+    "reason": "unknown"
+  },
+  "selectedEvidence": [],
+  "additionalResults": [],
+  "missingEvidence": [
+    {
+      "kind": "template_missing",
+      "scope": "forecasting",
+      "userFacingText": "This lab has no forecasting answer template."
+    }
+  ],
+  "trace": {
+    "exactLookup": "not_applicable",
+    "filtersApplied": [
+      "intent:forecasting"
+    ],
+    "searchPath": "failed_closed",
+    "resultCount": 0,
+    "selectedCount": 0,
+    "recallBoundedMirror": false,
+    "notes": [
+      "Unknown intents fail closed until a reviewed answer mode exists."
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "evidence-bounded-answer-v0",
+  "stateId": "fixture-unmapped-intent",
+  "question": {
+    "raw": "Create a renewal forecast from these sources.",
+    "intent": "unmapped",
+    "constraints": [
+      {
+        "kind": "topic",
+        "value": "renewal forecast",
+        "method": "heuristic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "recallBounded": false,
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ]
+  },
+  "answerMode": "abstain_unmapped_intent",
+  "claims": [],
+  "citations": [],
+  "unsupportedClaims": [
+    {
+      "claimId": "unsupported-1",
+      "text": "This lab has no forecasting answer template.",
+      "reason": "answer_mode_not_defined",
+      "scope": "forecasting"
+    }
+  ],
+  "abstentionReason": {
+    "code": "answer_mode_not_defined",
+    "scope": "forecasting",
+    "text": "This lab has no forecasting answer template."
+  },
+  "trace": {
+    "exactLookup": "not_applicable",
+    "filtersApplied": [
+      "intent:forecasting"
+    ],
+    "searchPath": "failed_closed",
+    "resultCount": 0,
+    "selectedCount": 0,
+    "recallBoundedMirror": false,
+    "notes": [
+      "Unknown intents fail closed until a reviewed answer mode exists."
+    ]
+  }
+}

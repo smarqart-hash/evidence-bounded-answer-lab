@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "evidence-state-v0",
+  "id": "fixture-source-gap",
+  "label": "Requested source not loaded",
+  "query": {
+    "raw": "Use the customer interview to explain whether Enterprise SSO reduced churn.",
+    "normalized": "customer interview Enterprise SSO churn",
+    "intent": "source_gap",
+    "constraints": [
+      {
+        "kind": "source_type",
+        "value": "customer interview",
+        "method": "deterministic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "includedSources": [
+      "policy notes",
+      "support tickets",
+      "product briefs"
+    ],
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ],
+    "note": "Synthetic fixture corpus. No client data, private records or live system traces."
+  },
+  "recall": {
+    "bounded": false,
+    "reason": "source_gap"
+  },
+  "selectedEvidence": [],
+  "additionalResults": [
+    {
+      "id": "src-brief-014",
+      "title": "Product brief: Enterprise SSO beta",
+      "reasonShown": "semantic"
+    }
+  ],
+  "missingEvidence": [
+    {
+      "kind": "source_not_in_corpus",
+      "scope": "requested_private_source",
+      "userFacingText": "The question asks for a source type that is not part of the loaded corpus."
+    }
+  ],
+  "trace": {
+    "exactLookup": "not_applicable",
+    "filtersApplied": [
+      "source:missing_requested_source"
+    ],
+    "searchPath": "guarded",
+    "resultCount": 1,
+    "selectedCount": 0,
+    "recallBoundedMirror": false,
+    "notes": [
+      "Related product material exists, but the requested customer interview source is not loaded."
+    ]
+  }
+}

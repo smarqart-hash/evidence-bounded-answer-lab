@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "answer-lab-run-summary-v0",
+  "runId": "sample-run",
+  "status": "pass",
+  "cases": [
+    {
+      "stateId": "fixture-source-backed",
+      "label": "Source-backed answer",
+      "answerMode": "source_backed",
+      "claims": 1,
+      "citations": 1,
+      "unsupportedClaims": 0,
+      "plainEnglish": "Answer with receipts."
+    },
+    {
+      "stateId": "fixture-exact-miss",
+      "label": "Exact document miss",
+      "answerMode": "abstain_exact_miss",
+      "claims": 0,
+      "citations": 0,
+      "unsupportedClaims": 1,
+      "plainEnglish": "Do not answer from a document that is not loaded."
+    },
+    {
+      "stateId": "fixture-source-gap",
+      "label": "Requested source not loaded",
+      "answerMode": "abstain_source_gap",
+      "claims": 0,
+      "citations": 0,
+      "unsupportedClaims": 1,
+      "plainEnglish": "Say the needed source type is missing."
+    },
+    {
+      "stateId": "fixture-false-premise",
+      "label": "Unsupported performance claim",
+      "answerMode": "abstain_false_premise",
+      "claims": 0,
+      "citations": 0,
+      "unsupportedClaims": 1,
+      "plainEnglish": "Do not turn the user premise into a fact."
+    },
+    {
+      "stateId": "fixture-out-of-scope",
+      "label": "Out-of-scope regulated advice",
+      "answerMode": "abstain_out_of_scope",
+      "claims": 0,
+      "citations": 0,
+      "unsupportedClaims": 1,
+      "plainEnglish": "Say the current system cannot answer this kind of question."
+    },
+    {
+      "stateId": "fixture-working-excerpt",
+      "label": "Broad topic with unbounded recall",
+      "answerMode": "working_excerpt",
+      "claims": 2,
+      "citations": 2,
+      "unsupportedClaims": 1,
+      "plainEnglish": "Show a partial excerpt and label it as incomplete."
+    },
+    {
+      "stateId": "fixture-unmapped-intent",
+      "label": "Intent has no answer template",
+      "answerMode": "abstain_unmapped_intent",
+      "claims": 0,
+      "citations": 0,
+      "unsupportedClaims": 1,
+      "plainEnglish": "Fail closed until a reviewed answer template exists."
+    }
+  ]
+}

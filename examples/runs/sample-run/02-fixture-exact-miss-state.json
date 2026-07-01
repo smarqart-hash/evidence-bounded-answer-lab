@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "evidence-state-v0",
+  "id": "fixture-exact-miss",
+  "label": "Exact document miss",
+  "query": {
+    "raw": "What does DOC-999 say about Enterprise SSO?",
+    "normalized": "DOC-999 Enterprise SSO",
+    "intent": "exact",
+    "constraints": [
+      {
+        "kind": "document_id",
+        "value": "DOC-999",
+        "method": "deterministic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "includedSources": [
+      "policy notes",
+      "support tickets",
+      "product briefs"
+    ],
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ],
+    "note": "Synthetic fixture corpus. No client data, private records or live system traces."
+  },
+  "recall": {
+    "bounded": true,
+    "basis": "exact_id"
+  },
+  "selectedEvidence": [],
+  "additionalResults": [],
+  "missingEvidence": [
+    {
+      "kind": "document_not_loaded",
+      "scope": "DOC-999",
+      "userFacingText": "DOC-999 is not in the loaded corpus."
+    }
+  ],
+  "trace": {
+    "exactLookup": "miss",
+    "filtersApplied": [
+      "document_id:DOC-999"
+    ],
+    "searchPath": "exact_only",
+    "resultCount": 0,
+    "selectedCount": 0,
+    "recallBoundedMirror": true,
+    "notes": [
+      "No nearby document was promoted as a substitute for the requested exact document."
+    ]
+  }
+}

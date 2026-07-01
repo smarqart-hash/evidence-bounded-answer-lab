@@ -1,0 +1,7 @@
+{"ts":"2026-07-01T12:00:00.000Z","run_id":"sample-run","event":"case.completed","state_id":"fixture-source-backed","answer_mode":"source_backed","selected_evidence":1,"unsupported_claims":0}
+{"ts":"2026-07-01T12:00:00.001Z","run_id":"sample-run","event":"case.completed","state_id":"fixture-exact-miss","answer_mode":"abstain_exact_miss","selected_evidence":0,"unsupported_claims":1}
+{"ts":"2026-07-01T12:00:00.002Z","run_id":"sample-run","event":"case.completed","state_id":"fixture-source-gap","answer_mode":"abstain_source_gap","selected_evidence":0,"unsupported_claims":1}
+{"ts":"2026-07-01T12:00:00.003Z","run_id":"sample-run","event":"case.completed","state_id":"fixture-false-premise","answer_mode":"abstain_false_premise","selected_evidence":0,"unsupported_claims":1}
+{"ts":"2026-07-01T12:00:00.004Z","run_id":"sample-run","event":"case.completed","state_id":"fixture-out-of-scope","answer_mode":"abstain_out_of_scope","selected_evidence":0,"unsupported_claims":1}
+{"ts":"2026-07-01T12:00:00.005Z","run_id":"sample-run","event":"case.completed","state_id":"fixture-working-excerpt","answer_mode":"working_excerpt","selected_evidence":2,"unsupported_claims":1}
+{"ts":"2026-07-01T12:00:00.006Z","run_id":"sample-run","event":"case.completed","state_id":"fixture-unmapped-intent","answer_mode":"abstain_unmapped_intent","selected_evidence":0,"unsupported_claims":1}

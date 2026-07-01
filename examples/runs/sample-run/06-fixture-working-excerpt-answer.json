@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "evidence-bounded-answer-v0",
+  "stateId": "fixture-working-excerpt",
+  "question": {
+    "raw": "Summarize all support risks for the launch.",
+    "intent": "broad_topic",
+    "constraints": [
+      {
+        "kind": "topic",
+        "value": "support risks",
+        "method": "heuristic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "recallBounded": false,
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ]
+  },
+  "answerMode": "working_excerpt",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "text": "Standard refunds are available for 30 days after purchase when the account has not exceeded the usage cap.",
+      "kind": "source_fact",
+      "citationIds": [
+        "citation-1"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "text": "Invoice emails were delayed for a subset of accounts because the mail queue retried after a provider timeout.",
+      "kind": "source_fact",
+      "citationIds": [
+        "citation-2"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citationId": "citation-1",
+      "claimId": "claim-1",
+      "sourceId": "src-policy-001",
+      "sourceRef": "POL-001",
+      "title": "Support policy: refund window",
+      "page": 2,
+      "chunkId": "policy-001-p2-c1",
+      "excerpt": "Standard refunds are available for 30 days after purchase when the account has not exceeded the usage cap.",
+      "url": "https://example.invalid/policies/POL-001"
+    },
+    {
+      "citationId": "citation-2",
+      "claimId": "claim-2",
+      "sourceId": "src-ticket-102",
+      "sourceRef": "TICKET-102",
+      "title": "Support ticket: delayed invoice emails",
+      "page": null,
+      "chunkId": "ticket-102-thread-1",
+      "excerpt": "Invoice emails were delayed for a subset of accounts because the mail queue retried after a provider timeout.",
+      "url": "https://example.invalid/tickets/TICKET-102"
+    }
+  ],
+  "unsupportedClaims": [
+    {
+      "claimId": "unsupported-1",
+      "text": "The loaded corpus is not complete enough to claim that all relevant material was found.",
+      "reason": "unbounded_result_space",
+      "scope": "complete_coverage"
+    }
+  ],
+  "abstentionReason": {
+    "code": "unbounded_result_space",
+    "scope": "all support risks launch",
+    "text": "This is a selected excerpt, not a complete answer over all possible sources."
+  },
+  "trace": {
+    "exactLookup": "not_applicable",
+    "filtersApplied": [
+      "premise:unsupported_completeness",
+      "topic:support_risks"
+    ],
+    "searchPath": "broad_scan",
+    "resultCount": 3,
+    "selectedCount": 2,
+    "recallBoundedMirror": false,
+    "notes": [
+      "The answer may quote selected sources, but cannot claim complete coverage."
+    ]
+  }
+}

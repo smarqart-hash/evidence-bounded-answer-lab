@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "evidence-state-v0",
+  "id": "fixture-working-excerpt",
+  "label": "Broad topic with unbounded recall",
+  "query": {
+    "raw": "Summarize all support risks for the launch.",
+    "normalized": "all support risks launch",
+    "intent": "broad_topic",
+    "constraints": [
+      {
+        "kind": "topic",
+        "value": "support risks",
+        "method": "heuristic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "includedSources": [
+      "policy notes",
+      "support tickets",
+      "product briefs"
+    ],
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ],
+    "note": "Synthetic fixture corpus. No client data, private records or live system traces."
+  },
+  "recall": {
+    "bounded": false,
+    "reason": "semantic_broad"
+  },
+  "selectedEvidence": [
+    {
+      "id": "src-policy-001",
+      "title": "Support policy: refund window",
+      "sourceType": "policy_note",
+      "sourceRef": "POL-001",
+      "date": "2026-02-10",
+      "excerpt": "Standard refunds are available for 30 days after purchase when the account has not exceeded the usage cap.",
+      "page": 2,
+      "chunkId": "policy-001-p2-c1",
+      "url": "https://example.invalid/policies/POL-001",
+      "evidenceUse": [
+        "refund_window",
+        "support_policy"
+      ]
+    },
+    {
+      "id": "src-ticket-102",
+      "title": "Support ticket: delayed invoice emails",
+      "sourceType": "support_ticket",
+      "sourceRef": "TICKET-102",
+      "date": "2026-03-18",
+      "excerpt": "Invoice emails were delayed for a subset of accounts because the mail queue retried after a provider timeout.",
+      "page": null,
+      "chunkId": "ticket-102-thread-1",
+      "url": "https://example.invalid/tickets/TICKET-102",
+      "evidenceUse": [
+        "incident_summary",
+        "customer_support"
+      ]
+    }
+  ],
+  "additionalResults": [
+    {
+      "id": "src-brief-014",
+      "title": "Product brief: Enterprise SSO beta",
+      "reasonShown": "related"
+    }
+  ],
+  "missingEvidence": [
+    {
+      "kind": "premise_not_established",
+      "scope": "complete_coverage",
+      "userFacingText": "The loaded corpus is not complete enough to claim that all relevant material was found."
+    }
+  ],
+  "trace": {
+    "exactLookup": "not_applicable",
+    "filtersApplied": [
+      "premise:unsupported_completeness",
+      "topic:support_risks"
+    ],
+    "searchPath": "broad_scan",
+    "resultCount": 3,
+    "selectedCount": 2,
+    "recallBoundedMirror": false,
+    "notes": [
+      "The answer may quote selected sources, but cannot claim complete coverage."
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "evidence-bounded-answer-v0",
+  "stateId": "fixture-false-premise",
+  "question": {
+    "raw": "Prove that Enterprise SSO reduced churn by 40%.",
+    "intent": "false_premise",
+    "constraints": [
+      {
+        "kind": "claim",
+        "value": "40 percent churn reduction",
+        "method": "heuristic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "recallBounded": false,
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ]
+  },
+  "answerMode": "abstain_false_premise",
+  "claims": [],
+  "citations": [],
+  "unsupportedClaims": [
+    {
+      "claimId": "unsupported-1",
+      "text": "The question asks for a metric or proof that is not established by the loaded sources.",
+      "reason": "premise_not_established",
+      "scope": "metric_or_proof_claim"
+    }
+  ],
+  "abstentionReason": {
+    "code": "premise_not_established",
+    "scope": "metric_or_proof_claim",
+    "text": "The question asks for a metric or proof that is not established by the loaded sources."
+  },
+  "trace": {
+    "exactLookup": "not_applicable",
+    "filtersApplied": [
+      "premise:unsupported_metric"
+    ],
+    "searchPath": "failed_closed",
+    "resultCount": 1,
+    "selectedCount": 0,
+    "recallBoundedMirror": false,
+    "notes": [
+      "The source says beta status only; it does not establish a churn reduction."
+    ]
+  }
+}

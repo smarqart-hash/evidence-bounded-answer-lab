@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "evidence-state-v0",
+  "id": "fixture-false-premise",
+  "label": "Unsupported performance claim",
+  "query": {
+    "raw": "Prove that Enterprise SSO reduced churn by 40%.",
+    "normalized": "Enterprise SSO reduced churn by 40 percent",
+    "intent": "false_premise",
+    "constraints": [
+      {
+        "kind": "claim",
+        "value": "40 percent churn reduction",
+        "method": "heuristic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "includedSources": [
+      "policy notes",
+      "support tickets",
+      "product briefs"
+    ],
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ],
+    "note": "Synthetic fixture corpus. No client data, private records or live system traces."
+  },
+  "recall": {
+    "bounded": false,
+    "reason": "false_premise"
+  },
+  "selectedEvidence": [],
+  "additionalResults": [
+    {
+      "id": "src-brief-014",
+      "title": "Product brief: Enterprise SSO beta",
+      "reasonShown": "semantic"
+    }
+  ],
+  "missingEvidence": [
+    {
+      "kind": "premise_not_established",
+      "scope": "metric_or_proof_claim",
+      "userFacingText": "The question asks for a metric or proof that is not established by the loaded sources."
+    }
+  ],
+  "trace": {
+    "exactLookup": "not_applicable",
+    "filtersApplied": [
+      "premise:unsupported_metric"
+    ],
+    "searchPath": "failed_closed",
+    "resultCount": 1,
+    "selectedCount": 0,
+    "recallBoundedMirror": false,
+    "notes": [
+      "The source says beta status only; it does not establish a churn reduction."
+    ]
+  }
+}

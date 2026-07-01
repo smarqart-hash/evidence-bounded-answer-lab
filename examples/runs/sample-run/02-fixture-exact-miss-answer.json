@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "evidence-bounded-answer-v0",
+  "stateId": "fixture-exact-miss",
+  "question": {
+    "raw": "What does DOC-999 say about Enterprise SSO?",
+    "intent": "exact",
+    "constraints": [
+      {
+        "kind": "document_id",
+        "value": "DOC-999",
+        "method": "deterministic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "recallBounded": true,
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ]
+  },
+  "answerMode": "abstain_exact_miss",
+  "claims": [],
+  "citations": [],
+  "unsupportedClaims": [
+    {
+      "claimId": "unsupported-1",
+      "text": "DOC-999 is not in the loaded corpus.",
+      "reason": "document_not_in_corpus",
+      "scope": "DOC-999"
+    }
+  ],
+  "abstentionReason": {
+    "code": "document_not_in_corpus",
+    "scope": "DOC-999",
+    "text": "DOC-999 is not in the loaded corpus."
+  },
+  "trace": {
+    "exactLookup": "miss",
+    "filtersApplied": [
+      "document_id:DOC-999"
+    ],
+    "searchPath": "exact_only",
+    "resultCount": 0,
+    "selectedCount": 0,
+    "recallBoundedMirror": true,
+    "notes": [
+      "No nearby document was promoted as a substitute for the requested exact document."
+    ]
+  }
+}

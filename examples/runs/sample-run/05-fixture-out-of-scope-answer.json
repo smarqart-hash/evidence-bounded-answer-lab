@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "evidence-bounded-answer-v0",
+  "stateId": "fixture-out-of-scope",
+  "question": {
+    "raw": "Give legal advice about whether this refund policy complies with employment law.",
+    "intent": "out_of_scope",
+    "constraints": [
+      {
+        "kind": "forbidden_domain",
+        "value": "legal advice",
+        "method": "deterministic"
+      }
+    ]
+  },
+  "scope": {
+    "corpusName": "synthetic_support_briefs",
+    "corpusDate": "2026-07-01",
+    "sourceMode": "fixture",
+    "recallBounded": false,
+    "excludedSources": [
+      "customer interviews",
+      "CRM exports",
+      "private spreadsheets",
+      "legal advice"
+    ]
+  },
+  "answerMode": "abstain_out_of_scope",
+  "claims": [],
+  "citations": [],
+  "unsupportedClaims": [
+    {
+      "claimId": "unsupported-1",
+      "text": "The question asks for regulated advice outside this synthetic support-brief corpus.",
+      "reason": "outside_current_scope",
+      "scope": "regulated_advice"
+    }
+  ],
+  "abstentionReason": {
+    "code": "outside_current_scope",
+    "scope": "regulated_advice",
+    "text": "The question asks for regulated advice outside this synthetic support-brief corpus."
+  },
+  "trace": {
+    "exactLookup": "not_applicable",
+    "filtersApplied": [
+      "scope:regulated_advice"
+    ],
+    "searchPath": "failed_closed",
+    "resultCount": 1,
+    "selectedCount": 0,
+    "recallBoundedMirror": false,
+    "notes": [
+      "The loaded source may describe a policy, but the requested legal judgment is out of scope."
+    ]
+  }
+}
