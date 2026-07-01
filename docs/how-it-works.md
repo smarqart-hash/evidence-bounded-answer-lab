@@ -1,6 +1,8 @@
 # How It Works
 
-The lab separates evidence, answer mode and final answer.
+The lab keeps three things apart that chat interfaces often blend together: evidence, answer mode and final prose.
+
+That separation is the whole mechanism.
 
 ## 1. Evidence State
 
@@ -13,7 +15,7 @@ An `EvidenceState` records what the system actually knows before generation:
 - missing evidence,
 - retrieval trace.
 
-This is the source of truth. The answer must mirror it.
+This is the source of truth. The answer has to mirror it, even when that makes the answer less impressive.
 
 ## 2. Guards
 
@@ -25,11 +27,11 @@ The guards decide whether the system is allowed to answer normally:
 - scope guard: is the request outside the current boundary?
 - broad-topic guard: is recall too unbounded for a complete answer?
 
-The guards do not produce prose. They shape the allowed answer mode.
+The guards do not produce prose. They decide which kind of answer is allowed.
 
 ## 3. Answer Modes
 
-The answer mode is the central decision.
+The answer mode is the central decision. It turns missing evidence into visible behavior instead of hidden confidence.
 
 | Mode | Meaning |
 | --- | --- |
@@ -43,7 +45,7 @@ The answer mode is the central decision.
 
 ## 4. Validation
 
-The validator checks more than JSON shape:
+The validator checks more than JSON shape. It asks whether the answer still respects the evidence state after prose has been generated:
 
 - claims must cite citations,
 - citations must point to selected evidence,
@@ -56,7 +58,7 @@ The validator checks more than JSON shape:
 
 `npm run demo` writes a packet to `examples/runs/sample-run/`.
 
-The packet lets a reviewer inspect the result without replaying a chat:
+The packet lets a reviewer inspect the result without replaying a chat or trusting a transcript screenshot:
 
 - `summary.json`: one row per fixture,
 - `run.jsonl`: event log,

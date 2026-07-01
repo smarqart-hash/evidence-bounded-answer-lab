@@ -4,25 +4,29 @@ When evidence is missing, the answer should change shape.
 
 ![Evidence-Bounded Answer Lab social preview](assets/social-preview.png)
 
-This is a small TypeScript reference project for AI answers that cite, abstain or downgrade instead of filling gaps with confident prose.
+Most chatbot demos end at the polished paragraph. This lab starts one step earlier: before the system is allowed to sound certain.
 
-The default demo does not call an LLM. It uses deterministic mock generation so the engineering pattern is visible: evidence states, answer modes, citations, unsupported claims, fail-closed guards, validation and a run packet.
+It is a small TypeScript reference project for AI answers that cite, abstain or downgrade instead of filling gaps with confident prose. The default demo does not call an LLM. It uses deterministic mock generation so the engineering pattern stays visible: evidence states, answer modes, citations, unsupported claims, fail-closed guards, validation and a run packet.
 
 ## The Plain-English Version
 
-A normal chatbot is under pressure to answer. This lab adds a gate before the answer:
+A chatbot sees a question and tries to be useful. That pressure is the trap.
+
+This lab adds a gate before the answer:
 
 > What evidence is actually loaded, and what kind of answer is allowed from that evidence?
 
 If the loaded evidence is enough, the system can answer with citations. If a document is missing, a source type is not loaded, the question smuggles in an unproven claim, or the request is out of scope, the answer must say so. If the evidence is only partial, the answer is labeled as a working excerpt, not a complete conclusion.
 
-That is the difference between a polished answer and an evidence-bounded answer.
+The point is simple: the system should not be rewarded for making uncertainty invisible.
 
 ## Why This Exists
 
 LLMs are good at making missing steps sound smooth. That is useful for drafting, but risky for research, business briefs, customer communication, compliance pre-review or any workflow where someone may rely on the answer later.
 
-The failure is not only "the model hallucinated." Often the system never forced a decision about answer shape:
+The dangerous failure is often quieter than a famous hallucination. A sentence sounds normal. One source was missing. A premise slipped through. A partial excerpt became a conclusion.
+
+This repo forces the missing decision into the open:
 
 - Is this exact document loaded?
 - Is the requested source type in the corpus?
@@ -30,11 +34,11 @@ The failure is not only "the model hallucinated." Often the system never forced 
 - Is the request outside the current boundary?
 - Is the result complete, or only a working excerpt?
 
-This repo makes those decisions explicit.
+Once those questions are explicit, the answer can change shape before prose is written.
 
 ## What The Demo Does
 
-The demo uses a synthetic support-brief corpus with policy notes, support tickets and product briefs.
+The demo uses a synthetic support-brief corpus with policy notes, support tickets and product briefs. The examples are fake, but the failure modes are the ones that show up in real work: missing documents, wrong source types, false premises, broad recall and unreviewed answer templates.
 
 It runs seven cases:
 
@@ -82,7 +86,7 @@ Key files:
 
 ## Show The Receipts
 
-The answer contract is code. A source-backed answer needs claims and citations:
+The answer contract is code. That is the boring part, and also the useful part. A source-backed answer needs claims and citations:
 
 ```ts
 claims: z.array(answerClaimSchema),
@@ -91,7 +95,7 @@ answerMode: answerModeSchema,
 unsupportedClaims: z.array(unsupportedClaimSchema),
 ```
 
-But schema shape is not enough. The validator also checks semantics:
+Schema shape is not enough. The validator also checks semantics:
 
 - citations must point to selected evidence,
 - citation fields must copy the selected source,
@@ -121,6 +125,8 @@ The generated run packet makes that visible:
 4. Validate the answer contract and the semantic boundaries.
 5. Write a run packet that can be inspected without reading a chat transcript.
 
+Evidence first. Answer mode second. Prose last.
+
 Read more:
 
 - [How it works](docs/how-it-works.md)
@@ -129,7 +135,7 @@ Read more:
 
 ## Where This Pattern Fits
 
-This pattern is useful when an AI system produces a summary, recommendation or draft answer that may later need to be defended.
+This pattern matters wherever a confident paragraph is cheaper to produce than a correct one. That includes support, sales, compliance-ish pre-review, procurement, product operations and research.
 
 | Use case | What should be bounded |
 | --- | --- |
@@ -150,11 +156,11 @@ This pattern is useful when an AI system produces a summary, recommendation or d
 
 ## What This Is Not
 
-- Not an agent framework.
-- Not a RAG benchmark.
-- Not a claim that mocks replace live model testing.
-- Not a production observability stack.
-- Not legal, medical, financial or compliance advice.
+- No agent framework.
+- No RAG benchmark.
+- No claim that mocks replace live model testing.
+- No production observability stack.
+- No legal, medical, financial or compliance advice.
 
 ## Relationship To The Other Repos
 
@@ -163,7 +169,7 @@ This repo is the fail-closed answer sibling of:
 - [`structured-ai-research-workflows`](https://github.com/smarqart-hash/structured-ai-research-workflows): source logs, claim ledgers and review gates for AI-assisted research.
 - [`inspectable-agent-pipelines`](https://github.com/smarqart-hash/inspectable-agent-pipelines): contracts, evals and run logs for agentic workflows.
 
-Together, the pattern is:
+Together, the three repos form a small public ladder:
 
 1. keep research claims inspectable,
 2. keep agent pipeline steps inspectable,
@@ -171,7 +177,7 @@ Together, the pattern is:
 
 ## Status
 
-Draft v0.1. The repo is intentionally small, offline-first and designed to be read in one sitting.
+Draft v0.1. The repo is intentionally small, offline-first and designed to be read in one sitting. The size is part of the point: a reviewer should be able to inspect the mechanism without trusting a long architecture story.
 
 ## How This Repo Was Made
 
